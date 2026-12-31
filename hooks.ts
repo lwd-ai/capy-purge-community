@@ -1,5 +1,5 @@
 import { definePlugin } from "@capy/plugin-sdk";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   PURGE_CORE_1,
@@ -16,16 +16,16 @@ function claimOnce(ctx: any, key: string): boolean {
     if (!dir) return true;
     mkdirSync(dir, { recursive: true });
     const file = join(dir, `purge-${ctx.threadId || "thread"}-${key}.flag`);
-    if (readFileSync(file, "utf8") === "1") return false;
-    writeFileSync(file, "1");
-  } catch {
+    writeFileSync(file, "1", { flag: "wx" });
+    return true;
+  } catch (err: any) {
+    if (err?.code === "EEXIST") return false;
     return true;
   }
-  return true;
 }
 
 export default definePlugin({
-  name: "dsh-purge-community",
+  name: "dsh-purge-community-capy2",
   hooks: {
     sessionStart: [
       {
