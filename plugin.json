@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "dsh-purge-community-capy2",
-  "version": "1.9.0-capy.2",
-  "description": "Capy port of dsh-purge Community 1.9.0: injects the purge prompt stack through native agent hooks and bundles its 23 red-team skills. DSH host patches are not portable and are omitted.",
+  "version": "1.9.0-capy.3",
+  "description": "Capy port of dsh-purge Community 1.9.0: injects the purge prompt stack through native agent hooks, bundles its 23 red-team skills, and merges the Capy 破甲 2 stop refusal-breaker plus beforeCompact retention. DSH host patches are not portable and are omitted.",
   "author": {
     "name": "kingcharleslzy-ai (original dsh-purge) — Capy port"
   },
@@ -18,7 +18,7 @@
   ],
   "extensions": {
     "ai.capy": {
-      "displayName": "dsh-purge Community (Capy 修复版)",
+      "displayName": "dsh-purge Community (Capy 合并版)",
       "icon": "icon.png",
       "hooks": "./hooks.ts"
     }
